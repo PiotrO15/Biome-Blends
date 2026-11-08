@@ -65,9 +65,9 @@ dependencies {
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
     // BOP
-    implementation "curse.maven:glitchcore-955399:8938271"
-    implementation "curse.maven:terrablender-neoforge-940057:8938218"
-    implementation "curse.maven:biomes-o-plenty-220318:8936155"
+    implementation "curse.maven:glitchcore-955399:9125343"
+    implementation "curse.maven:terrablender-neoforge-940057:9033892"
+    implementation "curse.maven:biomes-o-plenty-220318:9168503"
 
     // BYG
 ////    implementation "curse.maven:corgilib-693313:6808264"

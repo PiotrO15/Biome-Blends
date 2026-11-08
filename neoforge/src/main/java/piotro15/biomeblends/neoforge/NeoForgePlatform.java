@@ -12,8 +12,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import piotro15.biomeblends.BiomeBlends;
 import piotro15.biomeblends.registry.BiomeBlendsCreativeModeTabs;
 import piotro15.biomeblends.registry.BiomeBlendsItems;
@@ -68,11 +68,11 @@ public class NeoForgePlatform extends Platform {
     }
 
     public record DataRegistryRegisterable<T>(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> networkCodec) {
-        public void register(DataPackRegistryEvent.NewRegistry event) {
+        public void register(NewDatapackRegistryEvent event) {
             if(networkCodec == null)
-                event.dataPackRegistry(key, codec);
+                event.worldRegistry(key, codec);
             else
-                event.dataPackRegistry(key, codec, networkCodec);
+                event.worldRegistry(key, codec, networkCodec);
         }
     }
 }

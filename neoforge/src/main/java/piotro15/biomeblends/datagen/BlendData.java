@@ -10,7 +10,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 //import net.potionstudios.biomeswevegone.tags.BWGItemTags;
@@ -301,7 +300,7 @@ public record BlendData(String name, ResourceKey<Biome> id, BlendType blendType,
                     if (json.has("temperature") && json.has("downfall")) {
                         float temp = json.get("temperature").getAsFloat();
                         float downfall = json.get("downfall").getAsFloat();
-                        int color = FoliageColor.get(downfall, temp);
+                        int color = DataGenerators.getColor(downfall, temp);
                         System.out.println("Calculated color for " + id.identifier() + ": " + color);
                         return color;
                     }

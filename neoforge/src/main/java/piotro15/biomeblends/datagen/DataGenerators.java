@@ -2,7 +2,6 @@ package piotro15.biomeblends.datagen;
 
 import biomesoplenty.core.BiomesOPlenty;
 import net.minecraft.DetectedVersion;
-import net.minecraft.client.resources.LegacyStuffWrapper;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataGenerator;
@@ -10,22 +9,24 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.InclusiveRange;
-import net.minecraft.world.level.FoliageColor;
+import net.minecraft.world.level.ColorMapColorUtil;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 //import net.potionstudios.biomeswevegone.BiomesWeveGone;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import org.jetbrains.annotations.NotNull;
 import piotro15.biomeblends.BiomeBlends;
 import piotro15.biomeblends.registry.BiomeBlendsRegistries;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -37,12 +38,6 @@ public class DataGenerators {
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent.Client event) {
         PackOutput packOutput = event.getGenerator().getPackOutput();
-        initColors(event.getResourceManager(PackType.CLIENT_RESOURCES));
-
-        event.createWorldRegistryObjects(new RegistrySetBuilder()
-                        .add(BiomeBlendsRegistries.BLEND_TYPE, context -> BlendTypeProvider.registerBlendTypes(context, BlendData.blends)),
-                Set.of(BiomeBlends.MOD_ID, "minecraft")
-        );
 
         languageProvider = new LanguageDatagen(packOutput, BiomeBlends.MOD_ID, "en_us");
 
@@ -55,6 +50,11 @@ public class DataGenerators {
 
         event.addProvider(languageProvider);
         event.addProvider(new ItemModelDatagen(packOutput));
+    }
+
+    @SubscribeEvent
+    public static void onGatherDataRegistryEntries(GatherDataRegistryEntriesEvent event) {
+        event.gatherFor("minecraft").add(BiomeBlendsRegistries.BLEND_TYPE, context -> BlendTypeProvider.registerBlendTypes(context, BlendData.blends));
     }
 
     private static void addExtraDataPackProvider(String modId, GatherDataEvent event, List<BlendData> blends) {
@@ -70,15 +70,24 @@ public class DataGenerators {
         languageProvider.addBlendTranslations(blends);
     }
 
-    private static void initColors(ResourceManager arg) {
-        Identifier LOCATION = Identifier.withDefaultNamespace("textures/colormap/foliage.png");
-        try {
-            int[] colors = LegacyStuffWrapper.getPixels(arg, LOCATION);
+    private static int[] colorMap;
 
-            FoliageColor.init(colors);
-        } catch (IOException iOException) {
-            throw new IllegalStateException("Failed to load foliage color texture", iOException);
+    private static int[] colorMap() {
+        if (colorMap == null) {
+            String path = "assets/minecraft/textures/colormap/foliage.png";
+            try (InputStream is = DataGenerators.class.getClassLoader().getResourceAsStream(path)) {
+                if (is == null) throw new IllegalStateException("Missing " + path);
+                BufferedImage img = ImageIO.read(is);
+                colorMap = img.getRGB(0, 0, 256, 256, null, 0, 256);
+            } catch (IOException e) {
+                throw new IllegalStateException("Failed to load foliage colormap", e);
+            }
         }
+        return colorMap;
+    }
+
+    public static int getColor(double temperature, double downfall) {
+        return ColorMapColorUtil.get(temperature, downfall, colorMap(), -12012264);
     }
 
     public static DataProvider namedProvider(String name, DataProvider provider) {

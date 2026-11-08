@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import piotro15.biomeblends.BiomeBlends;
 import net.neoforged.fml.common.Mod;
 import piotro15.biomeblends.CommonConfig;
@@ -39,11 +39,11 @@ public final class BiomeBlendsNeoForge {
         modEventBus.addListener(this::addDataPacks);
         NeoForge.EVENT_BUS.addListener(this::registerCommands);
 
-        container.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, CommonConfig.SPEC);
     }
 
     @SubscribeEvent
-    public void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
+    public void registerDatapackRegistries(NewDatapackRegistryEvent event) {
         for (NeoForgePlatform.DataRegistryRegisterable<?> registerable : NeoForgePlatform.dataRegistryRegisterables) {
             registerable.register(event);
         }

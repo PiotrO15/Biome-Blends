@@ -1,4 +1,4 @@
-// 26.3	2026-09-21T16:58:43.1726037	Registries for Recipes biomesoplenty
+// 26.3	2026-11-02T22:23:36.2657699	biomeblends-global/Registries for Recipes biomesoplenty
 03e1e15e1d55e8d8eb1a85e66325b5b814c67132 datapacks/biomesoplenty/data/biomesoplenty/advancement/recipes/misc/blend_type/auroral_garden.json
 cb886981b5a892c2177a99905e2cf44d7469384d datapacks/biomesoplenty/data/biomesoplenty/advancement/recipes/misc/blend_type/bayou.json
 e04975877953f9c4a60c26da33b40bb1bbec1f9c datapacks/biomesoplenty/data/biomesoplenty/advancement/recipes/misc/blend_type/bog.json
@@ -115,7 +115,7 @@ d5280644ed6d98287ef71c0c0d3d0a68df8131fb datapacks/biomesoplenty/data/biomesople
 35a42d10603148441945005299434b466df505f2 datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/rocky_rainforest.json
 36d999317ad9ac8e6091606a1be492301c7f3571 datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/rocky_shrubland.json
 b0fef734efa50f0d1baef7050c18ee6d4db8b924 datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/scrubland.json
-7e333448b4326cd0cb29c52ae40b770742916ca2 datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/seasonal_forest.json
+83be1113775f01a7a1977899267c3d02925fea8c datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/seasonal_forest.json
 1e2548a230e62f6a18239bfc4b653bfbaa4c9041 datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/shrubland.json
 2addf6833758ffc45e224d047def1c4fdd8e570a datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/snowblossom_grove.json
 0b4de70766f77f9570190635c044f3c7864b958e datapacks/biomesoplenty/data/biomesoplenty/recipe/blend_type/snowy_coniferous_forest.json
