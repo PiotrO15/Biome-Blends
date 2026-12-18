@@ -7,8 +7,8 @@ import piotro15.biomeblends.registry.BiomeBlendsItems;
 import java.util.List;
 
 public class LanguageDatagen extends LanguageProvider {
-    public LanguageDatagen(PackOutput output, String modId, String locale) {
-        super(output, modId, locale);
+    public LanguageDatagen(PackOutput output, String locale) {
+        super(output, locale);
     }
 
     @Override

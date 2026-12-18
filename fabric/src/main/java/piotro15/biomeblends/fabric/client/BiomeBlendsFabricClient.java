@@ -4,7 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ public final class BiomeBlendsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         BiomeBlends.initClient();
-        ItemTintSources.ID_MAPPER.put(BiomeBlends.id("biome_blend"), BiomeBlendsClient.BiomeBlend.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, BiomeBlends.id("biome_blend"), BiomeBlendsClient.BiomeBlend.MAP_CODEC);
 
         CreativeModeTabEvents.modifyOutputEvent(BiomeBlendsCreativeModeTabs.BLENDS_TAB_KEY).register(entries -> {
             if (Minecraft.getInstance().level != null) {

@@ -1,4 +1,4 @@
-// 26.3	2026-11-02T22:23:36.2737716	Registries for World (biomeblends[1]): [minecraft]
+// 26.4	2026-12-18T15:57:13.6941361	biomeblends-global/Registries for World (biomeblends[1]): [minecraft, biomeblends]
 c9a98394c971da6146cc10aa34ebff36113af4af data/minecraft/biomeblends/blend_type/badlands.json
 292570ff27bb781e789aeb570834b1a5d3e58e0a data/minecraft/biomeblends/blend_type/bamboo_jungle.json
 8a4922356065a68c590a5f7a693d66189f0d593c data/minecraft/biomeblends/blend_type/basalt_deltas.json
@@ -26,6 +26,7 @@ ce86cd4a1c33a7978544ecf722a03323f38349c5 data/minecraft/biomeblends/blend_type/f
 efdf72f6f7bfb7928a828f65e292374e58aa4d11 data/minecraft/biomeblends/blend_type/frozen_peaks.json
 0768484c3984d537ef8c0a91014443c315a07a5e data/minecraft/biomeblends/blend_type/frozen_river.json
 2eacf6b45558e1e3ac0583d3d473ba566c990622 data/minecraft/biomeblends/blend_type/grove.json
+914952303a413dfb36a77dc7a3f23bb1c14d7377 data/minecraft/biomeblends/blend_type/ice_caves.json
 681402f82cc8d7f1d22b214af242a4746f489e13 data/minecraft/biomeblends/blend_type/ice_spikes.json
 24270c511b2a88d2df66ab3e5bf6bde06cd43eb1 data/minecraft/biomeblends/blend_type/jagged_peaks.json
 0b4a4c3062ea09d011d377d0197c57f6758c25e4 data/minecraft/biomeblends/blend_type/jungle.json

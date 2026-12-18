@@ -2,7 +2,6 @@ package piotro15.biomeblends.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
@@ -26,15 +25,12 @@ import java.util.function.Predicate;
 public class BlendBiomeResolver {
     public static BiomeResolver makeResolver(ChunkAccess chunk, BoundingBox boundingBox, ServerLevel level, Identifier targetBiome, Predicate<Holder<Biome>> predicate, ParticleOptions particleOptions) {
         return (x, y, z) -> {
-            int quartX = QuartPos.toBlock(x);
-            int quartY = QuartPos.toBlock(y);
-            int quartZ = QuartPos.toBlock(z);
-            Holder<Biome> oldBiomeHolder = chunk.getNoiseBiome(x, y, z);
-            if (boundingBox.isInside(quartX, quartY, quartZ)) {
+            Holder<Biome> oldBiomeHolder = chunk.getBiome(x, y, z);
+            if (boundingBox.isInside(x, y, z)) {
                 Identifier oldBiome = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(oldBiomeHolder.value());
                 if (oldBiome != null) {
                     if (predicate.test(oldBiomeHolder)) {
-                        level.sendParticles(particleOptions, quartX + 2,  quartY + 2, quartZ + 2, 8, 2, 2, 2, 1);
+                        level.sendParticles(particleOptions, x + 0.5,  y + 0.5, z + 0.5, 1, 0.5, 0.5, 0.5, 1);
 
                         return (Holder<Biome>) (level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, targetBiome)));
                     } else {
@@ -49,15 +45,12 @@ public class BlendBiomeResolver {
 
     public static BiomeResolver makeNamespaceResolver(ChunkAccess chunk, BoundingBox boundingBox, ServerLevel level, String targetNamespace, Optional<Identifier> fallbackBiome, Predicate<Holder<Biome>> predicate, ParticleOptions particleOptions) {
         return (x, y, z) -> {
-            int quartX = QuartPos.toBlock(x);
-            int quartY = QuartPos.toBlock(y);
-            int quartZ = QuartPos.toBlock(z);
-            Holder<Biome> oldBiomeHolder = chunk.getNoiseBiome(x, y, z);
-            if (boundingBox.isInside(quartX, quartY, quartZ)) {
+            Holder<Biome> oldBiomeHolder = chunk.getBiome(x, y, z);
+            if (boundingBox.isInside(x, y, z)) {
                 Identifier oldBiome = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(oldBiomeHolder.value());
                 if (oldBiome != null) {
                     if (predicate.test(oldBiomeHolder)) {
-                        level.sendParticles(particleOptions, quartX + 2,  quartY + 2, quartZ + 2, 8, 2, 2, 2, 1);
+                        level.sendParticles(particleOptions, x + 0.5,  y + 0.5, z + 0.5, 1, 0.5, 0.5, 0.5, 1);
 
                         Optional<Holder.Reference<Biome>> newBiome = level.registryAccess().lookupOrThrow(Registries.BIOME).get(ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(targetNamespace, oldBiome.getPath())));
                         Optional<Holder.Reference<Biome>> fallbackBiomeHolder = fallbackBiome.flatMap(resourceLocation -> level.registryAccess().lookupOrThrow(Registries.BIOME).get(ResourceKey.create(Registries.BIOME, resourceLocation)));
@@ -71,14 +64,6 @@ public class BlendBiomeResolver {
 
             return oldBiomeHolder;
         };
-    }
-
-    private static int quantize(int pos) {
-        return QuartPos.toBlock(QuartPos.fromBlock(pos));
-    }
-
-    private static BlockPos quantize(BlockPos blockPos) {
-        return new BlockPos(quantize(blockPos.getX()), quantize(blockPos.getY()), quantize(blockPos.getZ()));
     }
 
     public static void applyResolver(
@@ -104,7 +89,7 @@ public class BlendBiomeResolver {
 
         for (ChunkAccess chunk : chunks) {
             BiomeResolver resolver = resolverFactory.apply(chunk, boundingBox);
-            chunk.fillBiomesFromNoise(resolver);
+            chunk.fillBiomes(resolver);
             chunk.markUnsaved();
         }
 
@@ -112,12 +97,8 @@ public class BlendBiomeResolver {
     }
 
     private static BoundingBox prepareBoundingBox(BlockPos pos, Level level, int horizontalRange, int verticalRange) {
-        BlockPos corner1 = quantize(
-                new BlockPos(pos.getX() - horizontalRange, (CommonConfig.INSTANCE.ignoreVerticalRadius.getAsBoolean() || verticalRange == -1) ? level.getMinY() : pos.getY() - verticalRange, pos.getZ() - horizontalRange)
-        );
-        BlockPos corner2 = quantize(
-                new BlockPos(pos.getX() + horizontalRange, (CommonConfig.INSTANCE.ignoreVerticalRadius.getAsBoolean() || verticalRange == -1) ? level.getMaxY() : pos.getY() + verticalRange, pos.getZ() + horizontalRange)
-        );
+        BlockPos corner1 = new BlockPos(pos.getX() - horizontalRange, (CommonConfig.INSTANCE.ignoreVerticalRadius.getAsBoolean() || verticalRange == -1) ? level.getMinY() : pos.getY() - verticalRange, pos.getZ() - horizontalRange);
+        BlockPos corner2 = new BlockPos(pos.getX() + horizontalRange, (CommonConfig.INSTANCE.ignoreVerticalRadius.getAsBoolean() || verticalRange == -1) ? level.getMaxY() : pos.getY() + verticalRange, pos.getZ() + horizontalRange);
 
         return BoundingBox.fromCorners(corner1, corner2);
     }

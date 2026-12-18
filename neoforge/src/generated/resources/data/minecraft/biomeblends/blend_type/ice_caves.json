@@ -1,0 +1,8 @@
+{
+  "action": {
+    "type": "biomeblends:set_biome",
+    "target_biome": "minecraft:ice_caves"
+  },
+  "color": 12183786,
+  "model": "biomeblends:rocky_blend"
+}

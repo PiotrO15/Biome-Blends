@@ -2,11 +2,8 @@ package piotro15.biomeblends.datagen;
 
 import biomesoplenty.core.BiomesOPlenty;
 import net.minecraft.DetectedVersion;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -15,10 +12,10 @@ import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.level.ColorMapColorUtil;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 //import net.potionstudios.biomeswevegone.BiomesWeveGone;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import net.neoforged.neoforge.data.event.PackGatherer;
 import org.jetbrains.annotations.NotNull;
 import piotro15.biomeblends.BiomeBlends;
 import piotro15.biomeblends.registry.BiomeBlendsRegistries;
@@ -28,7 +25,6 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = BiomeBlends.MOD_ID)
@@ -37,36 +33,32 @@ public class DataGenerators {
 
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent.Client event) {
-        PackOutput packOutput = event.getGenerator().getPackOutput();
-
-        languageProvider = new LanguageDatagen(packOutput, BiomeBlends.MOD_ID, "en_us");
-
-        event.addProvider(DatapackBuiltinEntriesProvider.forReloadableLayer(packOutput, "BiomeBlends Recipes", event.getWorldLookupProvider(), event.getReloadableLookupProvider(), new RegistrySetBuilder().add(RecipeDatagen.create()), Set.of(BiomeBlends.MOD_ID, "minecraft")));
-//        event.addProvider(namedProvider("Recipes " + BiomeBlends.MOD_ID, new RecipeDatagen.BlendRecipeProvider.Runner(packOutput, event.getLookupProvider())));
-
+        event.addProvider(packOutput -> {
+            languageProvider = new LanguageDatagen(packOutput, "en_us");
+            return languageProvider;
+        });
+        event.addProvider(ItemModelDatagen::new);
 
         addExtraDataPackProvider(BiomesOPlenty.MOD_ID, event, BlendData.biomesOPlentyBlends);
-//        addExtraDataPackProvider(BiomesWeveGone.MOD_ID, event, BlendData.biomesWeveGoneBlends);
-
-        event.addProvider(languageProvider);
-        event.addProvider(new ItemModelDatagen(packOutput));
     }
 
     @SubscribeEvent
     public static void onGatherDataRegistryEntries(GatherDataRegistryEntriesEvent event) {
-        event.gatherFor("minecraft").add(BiomeBlendsRegistries.BLEND_TYPE, context -> BlendTypeProvider.registerBlendTypes(context, BlendData.blends));
+        event.gatherFor("minecraft", BiomeBlends.MOD_ID)
+                .add(BiomeBlendsRegistries.BLEND_TYPE, context -> BlendTypeProvider.registerBlendTypes(context, BlendData.blends))
+                .add(RecipeDatagen.create());
     }
 
-    private static void addExtraDataPackProvider(String modId, GatherDataEvent event, List<BlendData> blends) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput dataOutput = generator.getPackOutput("datapacks/" + modId);
+    private static void addExtraDataPackProvider(String modId, GatherDataEvent.Client event, List<BlendData> blends) {
+        PackGatherer gatherer = event.subpack("datapacks/" + modId, globalGatherer -> {
+            globalGatherer.gatherFor(modId)
+                    .add(RecipeDatagen.BlendRecipeProvider.create(blends))
+                    .add(BiomeBlendsRegistries.BLEND_TYPE, (context) -> BlendTypeProvider.registerBlendTypes(context, blends));
+        });
 
-        event.addProvider(namedProvider("Pack Metadata " + modId, new PackMetadataGenerator(dataOutput)
+        gatherer.addProvider(dataOutput -> namedProvider("Pack Metadata " + modId, new PackMetadataGenerator(dataOutput)
                 .add(PackMetadataSection.SERVER_TYPE, new PackMetadataSection(Component.translatable("biomeblends.datapacks." + modId), new InclusiveRange<>(DetectedVersion.BUILT_IN.packVersion(PackType.SERVER_DATA))))));
 
-        event.addProvider(DatapackBuiltinEntriesProvider.forWorldLayer(dataOutput, "Registries " + modId, event.getWorldLookupProvider(), new RegistrySetBuilder().add(BiomeBlendsRegistries.BLEND_TYPE, (context) -> BlendTypeProvider.registerBlendTypes(context, blends)), Set.of(modId)));
-
-        event.addProvider(DatapackBuiltinEntriesProvider.forReloadableLayer(dataOutput, "Recipes " + modId, event.getWorldLookupProvider(), event.getReloadableLookupProvider(), new RegistrySetBuilder().add(RecipeDatagen.BlendRecipeProvider.create(blends)), Set.of(modId)));
         languageProvider.addBlendTranslations(blends);
     }
 

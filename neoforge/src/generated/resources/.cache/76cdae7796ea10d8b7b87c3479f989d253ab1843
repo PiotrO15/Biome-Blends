@@ -1,4 +1,4 @@
-// 26.3	2026-11-02T22:23:36.2707728	biomeblends-global/Registries for BiomeBlends Recipes
+// 26.4	2026-12-18T15:57:13.6835949	biomeblends-global/Registries for Reloadable (biomeblends[1]): [minecraft, biomeblends]
 4988dc5038991784cbb9b0438b5f4284c91ead09 data/biomeblends/advancement/recipes/misc/bland_blend.json
 4103511aed0e2a4feae7244c6c548025f2c7c498 data/biomeblends/recipe/bland_blend.json
 d6b7e18c2ab290d426fa4b02418165d2ded63e44 data/minecraft/advancement/recipes/misc/blend_type/badlands.json
@@ -28,6 +28,7 @@ e83cb3c97fe80f3d1524295999d28f557ab179c9 data/minecraft/advancement/recipes/misc
 8285328ad960138614d6decdc1306450124351e8 data/minecraft/advancement/recipes/misc/blend_type/frozen_peaks.json
 aa858711465457debf67f7da866373fc499331c0 data/minecraft/advancement/recipes/misc/blend_type/frozen_river.json
 36d428145d0e089e3cf310d1116428d072848d06 data/minecraft/advancement/recipes/misc/blend_type/grove.json
+f27516ad53f4ff54a61eb39eecc73cd15fdb4a2a data/minecraft/advancement/recipes/misc/blend_type/ice_caves.json
 5d47d9116cda4434336f05228b0439bb975c683f data/minecraft/advancement/recipes/misc/blend_type/ice_spikes.json
 c9dbd78ba23d79420964acf2f8aa0e7f74bb1656 data/minecraft/advancement/recipes/misc/blend_type/jagged_peaks.json
 294f75e5af8b556cf18f4460daf3bb7961dc9c83 data/minecraft/advancement/recipes/misc/blend_type/jungle.json
@@ -95,6 +96,7 @@ d5b3b7f36952c5f116564ea6964448aded8bbff4 data/minecraft/recipe/blend_type/end_hi
 d990a8926c686ac65be431dc091f4eede37ca70d data/minecraft/recipe/blend_type/frozen_peaks.json
 526371eaca4285b1399befac84d589084b29a495 data/minecraft/recipe/blend_type/frozen_river.json
 1b15ca1a45cba81aead048c55d27ad01ec51936a data/minecraft/recipe/blend_type/grove.json
+d6762fdbee1c79e7e701238dfa42c4f94b884699 data/minecraft/recipe/blend_type/ice_caves.json
 e11ecf91126809ae2b29b89a0cbdf582a7d69648 data/minecraft/recipe/blend_type/ice_spikes.json
 ccb021b1bbbff1dbeae11c20d250dc9c27359141 data/minecraft/recipe/blend_type/jagged_peaks.json
 3d233803a65881627afe93624890ef4e1babfbb1 data/minecraft/recipe/blend_type/jungle.json

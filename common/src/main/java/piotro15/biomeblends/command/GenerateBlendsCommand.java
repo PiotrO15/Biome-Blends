@@ -10,8 +10,10 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.IdentifierException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -37,9 +39,9 @@ public class GenerateBlendsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher) {
         commandDispatcher.register(
                 Commands.literal("generateblends")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("pattern", StringArgumentType.string())
-                        .then(Commands.argument("color_type", StringArgumentType.string())
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("pattern", StringArgument.string())
+                        .then(Commands.argument("color_type", StringArgument.string())
                         .executes(context -> export(context.getSource(), StringArgumentType.getString(context, "pattern"), StringArgumentType.getString(context, "color_type"))))));
     }
 

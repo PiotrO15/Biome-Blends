@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "biomeblends:bland_blend",
+    "minecraft:packed_ice",
+    "minecraft:ice_crystal",
+    "minecraft:ice_crystal",
+    "minecraft:ice_crystal"
+  ],
+  "result": {
+    "components": {
+      "biomeblends:blend_type": "minecraft:ice_caves"
+    },
+    "id": "biomeblends:biome_blend"
+  }
+}

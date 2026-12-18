@@ -17,7 +17,7 @@ import piotro15.biomeblends.registry.BiomeBlendsItems;
 public class ItemModelDatagen extends ModelProvider {
 
     public ItemModelDatagen(PackOutput output) {
-        super(output, BiomeBlends.MOD_ID);
+        super(output);
     }
 
     @Override

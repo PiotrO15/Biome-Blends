@@ -1,6 +1,7 @@
 package piotro15.biomeblends.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
@@ -10,13 +11,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.fml.config.ModConfig;
 import piotro15.biomeblends.BiomeBlends;
 import net.fabricmc.api.ModInitializer;
 import piotro15.biomeblends.CommonConfig;
 import piotro15.biomeblends.command.GenerateBlendsCommand;
-import piotro15.biomeblends.item.BlendItem;
-import piotro15.biomeblends.registry.BiomeBlendsItems;
 import piotro15.biomeblends.util.Platform;
 
 import java.util.function.Function;
@@ -28,7 +26,7 @@ public final class BiomeBlendsFabric implements ModInitializer {
 
         BiomeBlends.init();
 
-        ConfigRegistry.INSTANCE.register(BiomeBlends.MOD_ID, ModConfig.Type.COMMON, CommonConfig.SPEC);
+        ConfigRegistry.INSTANCE.register(BiomeBlends.MOD_ID, ModConfig.Type.SYNCED, CommonConfig.SPEC);
 
         FabricLoader.getInstance().getModContainer(BiomeBlends.MOD_ID).ifPresent(container -> {
             FabricPlatform.compatibilityDatapacks.forEach((s, booleanValue) -> {
